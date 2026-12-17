@@ -1472,3 +1472,13 @@ Careproctus colliculi, 17.11.2026
 Astyanax argyrimarginatus, 18.11.2026
 Lepisosteus platyrhincus, Florida gar, 19.11.2026
 Lythrypnus zebra, Zebra goby, 20.11.2026
+Astrapogon puncticulatus, blackfin carfinalfish, 21.11.2026
+Huso ruthenus, Starlet, 22.11.2026
+Metavelifer multiradiatus, spinyfin velifer, 23.11.2026
+Platystacus cotylephorus, banded banjo, 24.11.2026
+Galaxias auratus, Golden galaxias, 25.11.2026
+Gorgasia hawaiiensis, Hawaiian garden eel, 26.11.2026
+Narke capensis, Cape numbfish, 
+Microphis brachyurus, short-tailed pipefish, 28.11.2026
+Apogon guadalupensis, Guadelupe cardinalfish, 29.11.2026
+Pterygoplichthys multiradiatus, Orinoco sailfin catfish, 30.11.2026
