@@ -1482,3 +1482,6 @@ Narke capensis, Cape numbfish,
 Microphis brachyurus, short-tailed pipefish, 28.11.2026
 Apogon guadalupensis, Guadelupe cardinalfish, 29.11.2026
 Pterygoplichthys multiradiatus, Orinoco sailfin catfish, 30.11.2026
+Bostrychus sinensis, Four-eyed sleeper, 01.12.2026
+Malapterurus electricus, 02.12.2026
+Creagrutus guanes, 03.12.2026
