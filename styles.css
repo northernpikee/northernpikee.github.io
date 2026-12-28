@@ -1,56 +1,204 @@
+/* Kolory strony: zmien tutaj, zmieni sie wszedzie */
+:root {
+	--tlo: #C9E6E2;
+	--morze: #0B4A57;
+	--tytul: #F3FBFA;
+	--rybka: #FF8A66;
+	--karta: #ffffff;
+	--tekst: #0C3440;
+	--data: #2F7480;
+	--tekst-tlo: #0C3440;
+	--przycisk: #0B4A57;
+	--przycisk-tekst: #ffffff;
+	--odstep: 28px;
+}
+
+* { box-sizing: border-box; }
+
 body {
-
-	background-color:#E5D283;
-	padding-left:10%;
-	padding-right:10%;
+	margin: 0;
+	padding: 0 0 48px;
+	background: var(--tlo);
+	color: var(--tekst-tlo);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 18px;
+	line-height: 1.4;
 }
 
-h1{
-	color:#213555;
+/* tresc na srodku, naglowek na cala szerokosc */
+body > :not(header) { width: min(1080px, 100% - 32px); margin-left: auto; margin-right: auto; }
+body > a { width: fit-content; margin-left: max(16px, calc((100% - 1080px) / 2)); }
+
+/* ---------- morze na gorze strony ---------- */
+body > header {
+	position: relative;
+	margin: 0 0 36px;
+	padding: 44px max(16px, calc((100% - 1080px) / 2)) 84px;
+	background: var(--morze);
+	overflow: hidden;
 }
-h2 {
-	
-	color:#213555;
-	padding:0%;
+body > header h1 {
+	position: relative;
+	z-index: 1;
+	max-width: 15em;
+	margin: 0;
+	color: var(--tytul);
+	font-size: clamp(32px, 5vw, 54px);
+	line-height: 1.1;
+	text-wrap: balance;
 }
-a {
-padding-left:1%;
+/* fala */
+body > header::after {
+	content: "";
+	position: absolute;
+	left: 0; right: 0; bottom: -1px;
+	height: 28px;
+	background: var(--tlo);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 0 40 0 60 14S100 28 120 14V28H0Z' fill='%23000'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 28px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14C20 0 40 0 60 14S100 28 120 14V28H0Z' fill='%23000'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 28px;
+}
+/* rybka */
+body > header::before {
+	content: "";
+	position: absolute;
+	right: max(24px, calc((100% - 1080px) / 2));
+	top: 50%;
+	width: 190px; height: 95px;
+	margin-top: -66px;
+	background: var(--rybka);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cmask id='m'%3E%3Crect width='200' height='100' fill='%23fff'/%3E%3Ccircle cx='40' cy='46' r='5'/%3E%3Cpath d='M62 34C72 48 72 62 62 74' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M8 54C36 18 92 10 146 46L190 16C180 40 180 62 190 86L146 58C96 92 38 88 8 54Z'/%3E%3Cpath d='M66 24C82 4 108 4 122 12L116 34Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cmask id='m'%3E%3Crect width='200' height='100' fill='%23fff'/%3E%3Ccircle cx='40' cy='46' r='5'/%3E%3Cpath d='M62 34C72 48 72 62 62 74' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M8 54C36 18 92 10 146 46L190 16C180 40 180 62 190 86L146 58C96 92 38 88 8 54Z'/%3E%3Cpath d='M66 24C82 4 108 4 122 12L116 34Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	animation: plywa 6s ease-in-out infinite alternate;
+}
+@keyframes plywa {
+	from { transform: translate(10px, 5px) rotate(2deg); }
+	to   { transform: translate(-22px, -5px) rotate(-3deg); }
+}
+@media (max-width: 760px) {
+	body > header { padding-top: 28px; padding-bottom: 104px; }
+	body > header::before { width: 104px; height: 52px; top: auto; bottom: 36px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body > header::before { animation: none; }
 }
 
+/* ---------- ryby: kazda ryba to dt + dd + dd ze zdjeciem ---------- */
+dl { margin-top: 36px; margin-bottom: 36px; }
+dl br, .header-container br { display: none; }
 
-dl {
-        padding:2%;
-	padding-left:3%;
-	padding-right:3%;
-	background-color:#F0F0F0;
-	border: 1px solid #ddd;
-	border-radius: 8px;
+dl:has(img) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: var(--odstep);
+}
+dl:has(img) > dt {
+	padding: 18px 22px 0;
+	background: var(--karta);
+	border-radius: 12px 12px 0 0;
+	color: var(--data);
+	font-size: 16px;
+}
+dl:has(img) > dd {
+	margin: 0;
+	padding: 2px 22px 16px;
+	background: var(--karta);
+	color: var(--tekst);
+	font-size: 22px;
+	line-height: 1.25;
+	overflow-wrap: break-word;
+}
+dl:has(img) > dd:has(img) {
+	margin-bottom: var(--odstep);
+	padding: 0 10px 10px;
+	border-radius: 0 0 12px 12px;
+}
+dd img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: contain;      /* cala ryba, nic nie jest ucinane */
+	background: #fff;
+	border-radius: 6px;
 }
 
-dt{
+/* dwie kolumny na szerszym ekranie */
+@media (min-width: 700px) {
+	dl:has(img) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-flow: row dense;
+	}
+	dl:has(img) > dt:nth-of-type(odd),
+	dl:has(img) > dd:is(:nth-of-type(4n+1), :nth-of-type(4n+2)) { grid-column: 1; }
+	dl:has(img) > dt:nth-of-type(even),
+	dl:has(img) > dd:is(:nth-of-type(4n+3), :nth-of-type(4n+4)) { grid-column: 2; }
 
-margin:1%;
-color:#213555;
-font-size:30px;
+	/* strona glowna: najnowsza ryba duza, reszta pod nia */
+	body:has(a[href="tabelka.html"]) dl > dt:nth-of-type(even),
+	body:has(a[href="tabelka.html"]) dl > dd:is(:nth-of-type(4n+3), :nth-of-type(4n+4)) { grid-column: 1; }
+	body:has(a[href="tabelka.html"]) dl > dt:nth-of-type(odd),
+	body:has(a[href="tabelka.html"]) dl > dd:is(:nth-of-type(4n+1), :nth-of-type(4n+2)) { grid-column: 2; }
+	body:has(a[href="tabelka.html"]) dl > dt:first-of-type,
+	body:has(a[href="tabelka.html"]) dl > dd:is(:nth-of-type(1), :nth-of-type(2)) { grid-column: 1 / -1; }
+	body:has(a[href="tabelka.html"]) dl > dt:first-of-type { padding: 26px 30px 0; font-size: 20px; }
+	body:has(a[href="tabelka.html"]) dl > dd:nth-of-type(1) { padding: 2px 30px 22px; font-size: 36px; }
+	body:has(a[href="tabelka.html"]) dl > dd:nth-of-type(2) img { aspect-ratio: auto; max-height: 640px; }
 
+	/* "Fish of the month" na koncu starych miesiecy */
+	dl:has(img) > dt:has(+ dd > img),
+	dl:has(img) > dt:has(+ dt),
+	dl:has(img) > dt + dd:has(> img) { grid-column: 1 / -1 !important; }
 }
+dl:has(img) > dt:has(+ dd > img), dl:has(img) > dt:has(+ dt) { padding-bottom: 12px; font-size: 24px; color: var(--tekst); }
+dl:has(img) > dt + dd:has(> img) img { aspect-ratio: auto; }
+dl:has(img) > dt + dt, dl:has(img) > dd:has(> br) { display: none; }
 
-dd{
-
-	color:#4f709c;
-        padding:1%;
-}
+/* ---------- wyniki glosowan ---------- */
 .header-container {
+	margin-bottom: 36px;
+	padding: 26px 30px 30px;
+	background: var(--karta);
+	color: var(--tekst);
+	border-radius: 12px;
+}
+.header-container h1, .header-container h2 { margin: 0 0 14px; }
+.header-container img + br + h2 { margin-top: 36px; }
+.header-container img { display: block; width: 100%; height: auto; border-radius: 6px; }
+body > .header-container { margin-top: 36px; }
 
-        padding:2%;
-	padding-left:5%;
-	padding-right:5%;
-	background-color:#F0F0F0;
-	border: 1px solid #ddd;
+h2 { font-size: 28px; line-height: 1.2; }
+
+/* ---------- historia (tabelka.html) ---------- */
+dl:not(:has(img)) {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px;
+}
+dl:not(:has(img)) > dt { grid-column: 1 / -1; margin-top: 22px; font-size: 34px; font-weight: bold; }
+dl:not(:has(img)) > dd {
+	margin: 0;
+	padding: 10px 14px;
+	border: 1px solid color-mix(in srgb, var(--tekst-tlo) 30%, transparent);
 	border-radius: 8px;
+	color: color-mix(in srgb, var(--tekst-tlo) 80%, transparent);
 }
-img {
+dl:not(:has(img)) > dd:has(a) { padding: 0; border-color: transparent; background: var(--karta); }
+dl:not(:has(img)) > dd > a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--tekst); }
+dl:not(:has(img)) > dd > a:hover { background: var(--przycisk); color: var(--przycisk-tekst); }
 
-	padding:1%;
-	width:60%;
+/* ---------- linki Home i History ---------- */
+a { color: inherit; }
+main > a, body > a, dl > a {
+	display: block;
+	width: fit-content;
+	justify-self: start;
+	padding: 10px 24px;
+	border-radius: 8px;
+	background: var(--przycisk);
+	color: var(--przycisk-tekst);
+	text-decoration: none;
 }
+dl > a { grid-column: 1 / -1; margin-top: 24px; }
+main > a:hover, body > a:hover, dl > a:hover { filter: brightness(1.15); }
+a:focus-visible { outline: 3px solid var(--rybka); outline-offset: 3px; }
+
+footer { margin-top: 36px; font-size: 16px; }

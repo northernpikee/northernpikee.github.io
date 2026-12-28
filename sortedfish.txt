@@ -1485,3 +1485,10 @@ Pterygoplichthys multiradiatus, Orinoco sailfin catfish, 30.11.2026
 Bostrychus sinensis, Four-eyed sleeper, 01.12.2026
 Malapterurus electricus, 02.12.2026
 Creagrutus guanes, 03.12.2026
+Heteroconger hassi, spotted garden eel, 04.12.2026
+sternarchogiton preto, 05.12.2026
+Caranx melampygus, bluefin trevally, 06.12.2026
+Amphiprion latifasciatus, Madagascar anemonefish, 07.12.2026
+Gymnura micrura, Smooth butterfly ray, 08.12.2026
+Phalacronotus apogon, 09.12.2026
+Manonichthys splendens, splendid dottyback, 10.12.2026
