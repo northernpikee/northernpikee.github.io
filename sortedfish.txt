@@ -1492,3 +1492,6 @@ Amphiprion latifasciatus, Madagascar anemonefish, 07.12.2026
 Gymnura micrura, Smooth butterfly ray, 08.12.2026
 Phalacronotus apogon, 09.12.2026
 Manonichthys splendens, splendid dottyback, 10.12.2026
+Cociella crocodilus, crocodile flathead, 11.12.2026
+Congopodius torvus, smooth horsefish, 12.12.2026
+Cobitis macrostigma, 13.12.2026
